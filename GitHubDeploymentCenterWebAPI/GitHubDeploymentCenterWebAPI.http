@@ -1,6 +1,6 @@
 @localUrl = https://localhost:7139
-@azureUrl = https://your-api-app.azurewebsites.net
-
+@azureUrl = https://githubdeploymentcenterwebapi-gtc7fzcegrazcdbj.indiasouthcentral-01.azurewebsites.net
+@itemId = 3
 
 ### Local health check
 GET {{localUrl}}/health
@@ -14,6 +14,27 @@ Accept: application/json
 ### Create item via POST and capture ID (Azure)
 # @name createItem
 POST {{localUrl}}/api/items
+Content-Type: application/json
+
+{
+  "name": "Deployment Center CI/CD"
+}
+
+### Delete item by ID (Azure)
+DELETE {{localUrl}}/api/items/{{itemId}}
+
+### Local health check
+GET {{azureUrl}}/health
+Accept: application/json
+
+
+### Search and paginate items (Azure)
+GET {{azureUrl}}/api/items
+Accept: application/json
+
+### Create item via POST and capture ID (Azure)
+# @name createItem
+POST {{azureUrl}}/api/items
 Content-Type: application/json
 
 {

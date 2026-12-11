@@ -44,6 +44,12 @@ app.MapPost("/api/items", (CreateItemRequest request) =>
     return Results.Created($"/api/items/{created.Id}", created);
 });
 
+app.MapDelete("/api/items/{id:int}", (int id) =>
+{
+    var removed = items.RemoveAll(x => x.Id == id);
+    return removed == 0 ? Results.NotFound() : Results.NoContent();
+});
+
 app.Run();
 
 internal record ApiItem(int Id, string Name, string Status);
