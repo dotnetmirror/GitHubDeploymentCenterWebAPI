@@ -1,0 +1,23 @@
+@localUrl = https://localhost:7139
+@azureUrl = https://your-api-app.azurewebsites.net
+
+
+### Local health check
+GET {{localUrl}}/health
+Accept: application/json
+
+
+### Search and paginate items (Azure)
+GET {{localUrl}}/api/items
+Accept: application/json
+
+### Create item via POST and capture ID (Azure)
+# @name createItem
+POST {{localUrl}}/api/items
+Content-Type: application/json
+
+{
+  "name": "Deployment Center CI/CD"
+}
+
+###
